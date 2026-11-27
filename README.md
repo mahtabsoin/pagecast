@@ -60,3 +60,42 @@ The intake and render tools require no paid API key. Text editing and original i
 ## Reproducibility and throughput
 
 The repository includes a runnable two-page production example and a complete eight-page benchmark. To measure another worker against the floor, give it a new episode link and the repository only. Record minutes of source, transcript provenance, elapsed work time, image attempts, model usage when available, and revisions required. Compare its proof blind against the benchmark. Measure a supplied transcript, a public-captions run and audio-only separately. Passing deterministic tests verifies artifact handling; it does not establish how many high-quality episodes a subscription can produce or guarantee an editorial score.
+## Use the link-to-draft runner
+
+From a signed-in Codex CLI session, use a link and let the repository prepare the
+job and hand the editorial work to Codex:
+
+    python produce.py from-link "EPISODE_OR_VIDEO_URL" --codex
+
+The editor model follows your Codex configuration unless you supply
+`--editor-model`. The job stays local. If an image tool is unavailable, the
+editor can save illustration briefs and leave the draft pending. Run the
+command without `--codex` to prepare the same job for this chat or another
+editor. For a supplied transcript, add `--transcript PATH`. For accessible media
+that needs local transcription, add `--transcribe`, with `--media PATH` for a
+local recording.
+
+The job records provenance in source.json and protects the original transcript
+with a checksum. When edition.json, coverage.json and review.md are ready,
+run `python produce.py build JOB_DIRECTORY`. The build checks that each page
+has a substantive claim in the main reading path and that each cut has a
+reason. It outputs the PDF, interactive reader and contact sheet under draft/.
+The proof sheet and review record still need an editor’s verdict.
+
+## Watch a feed and publish to GitHub Pages
+
+- To track a channel locally, run `python poll_feed.py "RSS_URL"` on each poll.
+  It remembers episode IDs and prepares new sources under work/queue.
+- For scheduled discovery on GitHub, set the repository variable
+  `PAGECAST_FEED_URL` to a public podcast RSS feed. The workflow lists new episodes
+  in its run summary and publishes a metadata-only artifact. It uses the Actions
+  cache to remember seen IDs. If GitHub evicts the cache, previously seen items
+  may reappear. It does not invoke an editor or transcription service.
+- To deploy, set **Settings → Pages → Build and deployment → Source** to
+  **GitHub Actions**. Put cleared, approved reader and PDF files under site/ and
+  add them to site/editions.json. Each entry has slug, date, title, source,
+  html, pdf and approved. The first four fields identify the episode. File
+  paths are relative to the manifest directory. Set approved to true only
+  after reviewing the final release. Run **Publish approved editions** on the
+  default branch. The job builds the archive and RSS from the entire manifest,
+  then deploys them together.

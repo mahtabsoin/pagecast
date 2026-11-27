@@ -1,0 +1,45 @@
+name: Discover new podcast episodes
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 14 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: pagecast-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    if: vars.PAGECAST_FEED_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Identify feed
+        id: feed
+        env:
+          PAGECAST_FEED: ${{ vars.PAGECAST_FEED_URL }}
+        run: |
+          feed_hash=$(printf "%s" "$PAGECAST_FEED" | sha256sum | cut -d " " -f 1)
+          echo "hash=$feed_hash" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/feed-queue
+          key: pagecast-feed-${{ steps.feed.outputs.hash }}-${{ github.run_id }}
+          restore-keys: pagecast-feed-${{ steps.feed.outputs.hash }}-
+      - name: Find new episodes
+        env:
+          PAGECAST_FEED: ${{ vars.PAGECAST_FEED_URL }}
+        run: |
+          python poll_feed.py "$PAGECAST_FEED" --out work/feed-queue --metadata-only > new-episodes.json
+          cat new-episodes.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/cache/save@v4
+        with:
+          path: work/feed-queue
+          key: pagecast-feed-${{ steps.feed.outputs.hash }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: new-episodes
+          path: new-episodes.json

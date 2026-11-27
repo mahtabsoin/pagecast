@@ -1,0 +1,38 @@
+name: Publish approved editions
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pagecast-pages
+  cancel-in-progress: false
+jobs:
+  pages:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require a release
+        run: python -c 'import json; assert json.load(open("site/editions.json"))["editions"], "Add an approved edition before deploying"'
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Build archive
+        env:
+          PAGECAST_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          release_path=$(python release.py --manifest site/editions.json --out build/site --base-url "$PAGECAST_BASE_URL")
+          echo "path=$release_path" >> "$GITHUB_OUTPUT"
+        id: archive
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.archive.outputs.path }}
+      - uses: actions/deploy-pages@v4
+        id: deployment
