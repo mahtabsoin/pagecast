@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+work/
+build/
+dist/
+.env
+.env.*
+
+/reference/vanta.pdf
+/reference/vanta.html
+/reference/vanta-proof.jpg

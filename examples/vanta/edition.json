@@ -1,0 +1,31 @@
+{
+  "title": "The billboard and the bet",
+  "show": "Cheeky Pint · Vanta",
+  "episode_title": "Compliance at scale and why TAM is a distraction with Christina Cacioppo of Vanta",
+  "source": "https://share.transistor.fm/s/08db68c5/transcript.txt",
+  "fonts": {"display":"assets/reader-caslon.ttf","sans":"assets/reader-dm-sans.ttf"},
+  "pages": [
+    {
+      "paper": "#FAF4E6", "ink": "#243246",
+      "blocks": [
+        {"kind":"image","box":[0,0,600,420],"asset":"assets/highway-101.jpg","alt":"Illustrated reconstruction of Vanta’s Highway 101 billboard"},
+        {"kind":"heading","box":[42,440,510,75],"text":"They lost the billboard."},
+        {"kind":"body","box":[42,527,510,170],"text":"Startups liked Vanta’s ad enough to ask who booked the sign. Vanta introduced them to its agency. Cacioppo thought she had secured that spot for years. The contract didn’t guarantee it. The agency offered the same billboard to one of those startups, and Vanta found out afterward."}
+      ],
+      "notes":[{"time":"09:22","text":"Christina Cacioppo recalls the SOC 2 pun and her manager’s doubts."},{"time":"10:10","text":"The agency offered the location to a referred startup. Cacioppo says the startup did not set out to take it."}]
+    },
+    {
+      "paper":"#19283F","ink":"#F7F3E9",
+      "blocks":[
+        {"kind":"heading","box":[42,54,510,110],"text":"Four would have done it."},
+        {"kind":"body","box":[42,160,510,130],"text":"Eric, Vanta’s first salesperson, wanted $60,000 for a podcast ad. Christina Cacioppo associated podcast ads with mattresses. She gave him a target."},
+        {"kind":"number","box":[42,328,180,118],"color":"#E9BF68","text":"4"},
+        {"kind":"caption","box":[42,452,210,115],"text":"Extra sales Cacioppo asked for. A Vanta deal was worth about $15,000."},
+        {"kind":"number","box":[312,328,200,118],"color":"#E9BF68","text":"34"},
+        {"kind":"caption","box":[312,452,210,115],"text":"Extra sales the following month, in Cacioppo’s recollection. She credited the ads."}
+      ],
+      "notes":[{"time":"46:31","text":"Cacioppo gives the requested spend, deal size, four-sale target and 34 additional sales. Her account attributes the sales to podcast ads."}]
+    }
+  ]
+}
+
