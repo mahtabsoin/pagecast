@@ -1,1 +1,13 @@
-{"editions":[]}
+{
+  "editions": [
+    {
+      "slug": "vanta",
+      "title": "Friday night on the couch · Christina Cacioppo on Vanta",
+      "date": "2026-11-27",
+      "source": "https://www.youtube.com/watch?v=lPtn-TVi97Q",
+      "html": "vanta.html",
+      "pdf": "vanta.pdf",
+      "approved": true
+    }
+  ]
+}
